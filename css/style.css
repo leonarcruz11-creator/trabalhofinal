@@ -1,0 +1,72 @@
+/* ===== Geral ===== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; line-height: 1.6; background-color: #eef3f8; color: #1f3a5f; }
+h1, h2, h3 { font-family: Georgia, serif; }
+a { color: #1d7a70; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f4a261; outline-offset: 2px; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+section { margin-bottom: 40px; }
+
+/* ===== Cabeçalho e menu ===== */
+.cabecalho { background-color: #1f3a5f; color: #ffffff; }
+.cabecalho-conteudo { max-width: 960px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: Georgia, serif; font-size: 1.3rem; color: #ffffff; text-decoration: none; }
+.menu-lista { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.menu-lista a { color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; transition: background-color 0.3s; }
+.menu-lista a:hover { background-color: #2a9d8f; }
+.menu-lista a.ativo { background-color: #f4a261; color: #1f3a5f; font-weight: bold; }
+.menu-botao { display: none; background: none; border: 2px solid #ffffff; color: #ffffff; font-size: 1.3rem; padding: 4px 12px; border-radius: 6px; cursor: pointer; }
+
+/* ===== Apresentação (home) ===== */
+.apresentacao { display: flex; align-items: center; gap: 32px; padding: 32px 0; animation: entrada 1s ease-out; }
+.foto-perfil { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: center top; border: 6px solid #2a9d8f; background-color: #ffffff; }
+.apresentacao h1 { margin: 0 0 8px; font-size: 2.4rem; }
+.saudacao { font-weight: bold; color: #1d7a70; }
+.botao { display: inline-block; background-color: #2a9d8f; color: #ffffff; padding: 10px 20px; border-radius: 6px; text-decoration: none; margin-right: 8px; transition: transform 0.2s, background-color 0.3s; border: none; font-size: 1rem; cursor: pointer; }
+.botao:hover { background-color: #1d7a70; transform: translateY(-3px); }
+.botao-secundario { background-color: #f4a261; color: #1f3a5f; }
+.botao-secundario:hover { background-color: #e08b45; }
+@keyframes entrada { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== Listas e cartões ===== */
+.habilidades { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.habilidades li { background-color: #ffffff; border: 2px solid #2a9d8f; border-radius: 20px; padding: 4px 16px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cartao { background-color: #ffffff; border-left: 8px solid #f4a261; border-radius: 8px; padding: 16px 20px; transition: box-shadow 0.3s; }
+.cartao:hover { box-shadow: 0 6px 14px rgba(31, 58, 95, 0.25); }
+.cartao h3 { margin-top: 0; }
+.etiqueta { background-color: #a8dadc; border-radius: 4px; padding: 2px 8px; font-size: 0.85rem; }
+
+/* ===== Tabela de rotina ===== */
+.tabela-rotina { width: 100%; border-collapse: collapse; background-color: #ffffff; border: 4px double #1f3a5f; }
+.tabela-rotina caption { font-family: Georgia, serif; font-size: 1.2rem; font-weight: bold; padding: 10px; color: #1d7a70; }
+.tabela-rotina th, .tabela-rotina td { border: 2px dashed #2a9d8f; padding: 10px; text-align: center; }
+.tabela-rotina thead th { background-color: #1f3a5f; color: #ffffff; }
+.tabela-rotina tbody th { background-color: #a8dadc; color: #1f3a5f; }
+.tabela-rotina tbody tr:nth-child(even) td { background-color: #fdf0e3; }
+.tabela-rotina tfoot td { text-align: right; font-style: italic; color: #1d7a70; }
+.tabela-scroll { overflow-x: auto; }
+
+/* ===== Formulário ===== */
+.formulario label { display: block; margin-top: 12px; font-weight: bold; }
+.formulario input, .formulario textarea { width: 100%; padding: 10px; border: 2px solid #2a9d8f; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+.formulario button { margin-top: 16px; }
+.mensagem { margin-top: 16px; padding: 12px; border-radius: 6px; }
+.mensagem.erro { background-color: #fde2e2; color: #9b1c1c; border: 2px solid #9b1c1c; }
+.mensagem.sucesso { background-color: #d8f3ee; color: #14594f; border: 2px solid #2a9d8f; }
+
+/* ===== Rodapé ===== */
+.rodape { background-color: #1f3a5f; color: #ffffff; text-align: center; padding: 20px 16px; }
+.rodape a { color: #a8dadc; }
+.rodape p { margin: 4px 0; }
+
+/* ===== Responsividade ===== */
+@media (max-width: 700px) {
+  .menu-botao { display: block; }
+  .menu-lista { display: none; flex-direction: column; position: absolute; top: 58px; left: 0; right: 0; background-color: #1f3a5f; padding: 8px 16px 16px; z-index: 10; }
+  .menu-lista.aberto { display: flex; }
+  .cabecalho { position: relative; }
+  .apresentacao { flex-direction: column; text-align: center; }
+  .apresentacao h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

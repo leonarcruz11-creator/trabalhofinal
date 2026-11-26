@@ -1,0 +1,71 @@
+public class MergeSort {
+
+    public static int[] mergeSort(int[] v) {
+        if (v == null) {
+            throw new IllegalArgumentException("O vetor não pode ser nulo");
+        }
+
+     
+        if (v.length <= 1) {
+            return v;
+        }
+
+        int meio = v.length / 2;
+        int[] esquerda = new int[meio];
+        int[] direita = new int[v.length - meio];
+
+        for (int i = 0; i < meio; i++) {
+            esquerda[i] = v[i];
+        }
+        for (int i = meio; i < v.length; i++) {
+            direita[i - meio] = v[i];
+        }
+
+        esquerda = mergeSort(esquerda);
+        direita = mergeSort(direita);
+
+        return intercalar(esquerda, direita);
+    }
+
+    private static int[] intercalar(int[] esquerda, int[] direita) {
+        int[] resultado = new int[esquerda.length + direita.length];
+        int i = 0; // posição na esquerda
+        int j = 0; // posição na direita
+        int k = 0; // posição no resultado
+
+        while (i < esquerda.length && j < direita.length) {
+            if (esquerda[i] <= direita[j]) {
+                resultado[k] = esquerda[i];
+                i++;
+            } else {
+                resultado[k] = direita[j];
+                j++;
+            }
+            k++;
+        }
+
+        while (i < esquerda.length) {
+            resultado[k] = esquerda[i];
+            i++;
+            k++;
+        }
+
+        while (j < direita.length) {
+            resultado[k] = direita[j];
+            j++;
+            k++;
+        }
+
+        return resultado;
+    }
+
+    public static void main(String[] args) {
+        int[] numeros = {5, 2, 4, 7, 1, 3, 2, 6}; // mesmo exemplo dos slides
+
+        int[] ordenado = mergeSort(numeros);
+
+        for (int i = 0; i < ordenado.length; i++) {
+            System.out.print(ordenado[i] + " ");
+        }
+    }
+}
